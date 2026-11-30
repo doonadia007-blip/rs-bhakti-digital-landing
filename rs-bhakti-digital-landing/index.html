@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RS Bhakti Digital | Melayani dengan Teknologi, Menjaga dengan Hati</title>
+<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("js")</script>
+<link rel="icon" href="images/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1220; --panel:#101b2c; --line:#1e2e45; --text:#f1f5f9; --muted:#9fb0c3;
+  --teal:#0d9488; --teal-h:#0f766e; --mint:#2dd4bf; --alert:#fb7185;
+  --font:'Inter','Segoe UI',system-ui,Arial,sans-serif; --r:12px;
+}
+[data-theme="light"]{
+  --bg:#f4f8fa; --panel:#ffffff; --line:#d6e4e8; --text:#0b1a2a; --muted:#52667a;
+  --mint:#0b8a7c; --alert:#e11d48;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.15;font-weight:800}
+.btn{display:inline-block;background:var(--teal);color:#fff;font-weight:700;padding:12px 24px;border-radius:var(--r);transition:background .2s}
+.btn:hover{background:var(--teal-h)}
+.btn.line{background:transparent;border:2px solid var(--mint);color:var(--mint)}
+.btn.line:hover{background:var(--mint);color:var(--bg)}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:20px;padding:14px 0}
+.logo{display:flex;flex-direction:column;font-weight:800;font-size:1.2rem;line-height:1.1;min-width:150px}
+.logo small{font-size:.7rem;font-weight:600;color:var(--mint);margin-top:2px}
+.brand{display:block;flex-shrink:0}
+.brand img{height:56px;width:auto;display:block}
+.brand.big img{height:88px}
+.lg-dark{mix-blend-mode:screen}
+.lg-light{display:none;mix-blend-mode:multiply}
+[data-theme="light"] .lg-dark{display:none}
+[data-theme="light"] .lg-light{display:block}
+.search{flex:1;display:flex;gap:10px}
+.search input{flex:1;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:var(--r);padding:11px 16px;font:inherit}
+.search input::placeholder{color:var(--muted)}
+.search button{background:var(--teal);color:#fff;font-weight:700;border-radius:var(--r);padding:0 26px}
+.search button:hover{background:var(--teal-h)}
+.emergency{color:var(--alert);font-weight:700;border:1px solid var(--alert);padding:10px 18px;border-radius:var(--r);white-space:nowrap}
+.menu{display:flex;align-items:center;gap:28px;border-top:1px solid var(--line);padding:10px 0}
+.menu nav{display:flex;gap:28px;flex:1;font-weight:500}
+.menu nav a{padding:6px 0;border-bottom:2px solid transparent}
+.menu nav a:hover,.menu nav a.on{color:var(--mint);border-color:var(--mint)}
+.theme{background:transparent;color:var(--text);border:1px solid var(--line);padding:8px 16px;border-radius:var(--r);font-weight:600}
+
+/* Hero: satu momen gerak, geser antar dua slide */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.slides{display:flex;transition:transform .7s cubic-bezier(.65,0,.35,1)}
+.slide{min-width:100%;padding:72px 0 96px}
+.slide .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.slide h1{font-size:clamp(2rem,4.6vw,3.4rem)}
+.slide h1 em{font-style:normal;color:var(--mint)}
+.slide p{margin:18px 0 28px;color:var(--muted);max-width:52ch;font-size:1.05rem}
+.journey{list-style:none;padding:0;border-left:3px solid var(--teal);padding-left:28px;counter-reset:j}
+.journey li{counter-increment:j;padding:10px 0;font-weight:600;position:relative}
+.journey li::before{content:counter(j);position:absolute;left:-46px;top:9px;width:30px;height:30px;border-radius:50%;background:var(--bg);border:2px solid var(--teal);display:grid;place-items:center;font-size:.85rem;color:var(--mint)}
+.journey span{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+.board{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:var(--panel)}
+.board .row{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.board .row:last-child{border:0}
+.board b{font-size:1.8rem;color:var(--mint)}
+.board span{color:var(--muted)}
+.dots{position:absolute;left:24px;bottom:36px;display:flex;gap:8px}
+.dots button{width:10px;height:10px;border-radius:99px;background:var(--line);transition:width .3s,background .3s}
+.dots button.on{width:30px;background:var(--mint)}
+
+/* Akses cepat: tiga blok datar */
+.quick{display:grid;grid-template-columns:repeat(3,1fr)}
+.q{background:var(--teal);color:#fff;padding:28px 32px;transition:background .2s;border-right:1px solid rgba(255,255,255,.25)}
+.q:last-child{border:0}
+.q:hover{background:var(--teal-h)}
+.q h3{font-size:1.15rem;margin-bottom:4px}
+.q p{font-size:.92rem;opacity:.9}
+
+section.blk{padding:84px 0 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.head h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+.head p{color:var(--muted);margin-top:8px;max-width:56ch}
+.more{color:var(--mint);font-weight:700;white-space:nowrap}
+
+/* Layanan: daftar dua kolom, bukan kartu */
+.services{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.svc{padding:20px 0;border-top:1px solid var(--line)}
+.svc h3{font-size:1.1rem;margin-bottom:4px}
+.svc p{color:var(--muted);font-size:.95rem}
+
+/* Info pasien: tiga kolom teks */
+.info{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--teal)}
+.info div{padding:24px 28px 0 0}
+.info div+div{padding-left:28px;border-left:1px solid var(--line)}
+.info h3{font-size:1.1rem;margin-bottom:6px}
+.info p{color:var(--muted);font-size:.95rem}
+
+/* Foto: tampil rapi walau file gambar belum ada */
+.shot{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--img,none) center/cover,var(--panel)}
+.shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 16px;background:var(--panel);border-top:1px solid var(--line);font-weight:600;font-size:.95rem}
+.shot .board{position:absolute;left:16px;right:16px;bottom:16px;padding:6px 20px}
+.shot .board b{font-size:1.4rem}
+.promos{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.promo{display:block}
+.poster{aspect-ratio:4/5;border-radius:var(--r);display:flex;align-items:flex-end;padding:20px;color:#fff;
+  background:linear-gradient(to top,rgba(5,12,24,.88) 12%,rgba(5,12,24,0) 65%),var(--img,none) center/cover,var(--c,var(--teal))}
+.poster b{font-size:1.45rem;line-height:1.15;letter-spacing:-.02em}
+.pbody{padding:12px 2px 0}
+.pbody .tag{display:inline-block;color:var(--mint);font-size:.85rem;font-weight:600;margin-bottom:4px}
+.pbody h3{font-size:1rem;line-height:1.35}
+.promo:hover h3{color:var(--mint)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+/* WhatsApp + subscribe */
+.wa{margin-top:84px;background:var(--teal);color:#fff;padding:44px 0}
+.wa .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.wa p{font-size:1.35rem;max-width:34ch;line-height:1.35}
+.wa a{border:2px solid #fff;font-weight:800;font-size:1.5rem;padding:12px 28px;border-radius:var(--r)}
+.wa a:hover{background:#fff;color:var(--teal-h)}
+.sub{padding:56px 0}
+.sub .wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.sub h2{font-size:1.45rem;color:var(--mint)}
+.sub form{display:flex}
+.sub input{flex:1;background:var(--panel);border:1px solid var(--line);border-right:0;color:var(--text);padding:14px 18px;border-radius:var(--r) 0 0 var(--r);font:inherit}
+.sub button{background:var(--teal);color:#fff;font-weight:700;padding:0 28px;border-radius:0 var(--r) var(--r) 0}
+.sub button:hover{background:var(--teal-h)}
+.sub small{display:block;margin-top:8px;color:var(--muted)}
+
+footer{background:var(--panel);border-top:1px solid var(--line);padding:52px 0 24px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+footer h4{margin-bottom:12px}
+footer li{list-style:none;margin-bottom:8px;color:var(--muted)}
+footer li a:hover{color:var(--mint)}
+.copy{display:flex;justify-content:space-between;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.copy a{color:var(--mint);font-weight:700}
+
+.float{position:fixed;right:0;top:50%;z-index:15;transform:translateY(-50%);background:var(--teal);color:#fff;font-weight:700;font-size:.9rem;padding:18px 12px;border-radius:var(--r) 0 0 var(--r);writing-mode:vertical-rl;transition:background .2s}
+.float:hover{background:var(--teal-h)}
+
+@media (max-width:980px){
+  .slide .wrap,.sub .wrap,.services,.info{grid-template-columns:1fr}
+  .quick{grid-template-columns:1fr}.q{border-right:0;border-bottom:1px solid rgba(255,255,255,.25)}
+  .info div+div{padding-left:0;border-left:0}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .promos{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .top{flex-wrap:wrap}.search{order:3;flex-basis:100%}
+  .menu nav{display:none}.menu{justify-content:flex-end}
+  .fgrid,.promos{grid-template-columns:1fr}.float{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Gerak: tiap efek punya alasan, bukan sekadar muncul pelan */
+#bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--mint);transform:scaleX(0);transform-origin:left;z-index:40}
+.top{transition:padding .3s}
+.brand img{transition:height .3s}
+header.compact .top{padding:8px 0}
+header.compact .brand img{height:40px}
+.slides{position:relative;z-index:1}.dots{z-index:2}
+
+/* Denyut EKG di hero, mengikuti garis denyut pada logo */
+.ecg{position:absolute;left:0;bottom:52px;width:100%;height:110px;pointer-events:none;z-index:0}
+.ecg path{fill:none;stroke:var(--mint);stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:1000;stroke-dashoffset:1000;opacity:.55;animation:ecg 7s ease-in-out infinite}
+@keyframes ecg{0%{stroke-dashoffset:1000;opacity:.55}42%{stroke-dashoffset:0;opacity:.55}78%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1000;opacity:0}}
+
+/* Alur berobat menyala berurutan */
+.journey{border-left:0;position:relative}
+.journey::before,.journey::after{content:"";position:absolute;left:0;top:22px;bottom:22px;width:3px;background:var(--line)}
+.journey::after{background:var(--teal);transform-origin:top;transform:scaleY(0);animation:fill 2.8s .5s cubic-bezier(.4,0,.2,1) forwards}
+.journey li{opacity:.25;animation:lit .5s forwards;animation-delay:calc(.5s + var(--i)*.45s)}
+.journey li::before{left:-44px;animation:dot .4s forwards;animation-delay:inherit}
+@keyframes fill{to{transform:scaleY(1)}}
+@keyframes lit{to{opacity:1}}
+@keyframes dot{to{background:var(--teal);color:#fff}}
+
+/* Judul naik dari balik garis */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.w>span{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*55ms)}
+.in .w>span{transform:none}
+
+/* Blok akses cepat: warna menyapu dari kiri */
+.q{position:relative;overflow:hidden}
+.q::before{content:"";position:absolute;inset:0;background:var(--teal-h);transform:translateX(-101%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.q:hover{background:var(--teal)}.q:hover::before{transform:none}
+.q>*{position:relative}
+
+/* Daftar layanan: garis ditarik, teks menyusul */
+.svc{border-top:0;position:relative}
+.svc::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
+.js .svc::before{transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.js .svc.in::before{transform:none}
+.js .svc h3,.js .svc p{opacity:0;transition:opacity .7s;transition-delay:calc(.25s + var(--i,0)*70ms)}
+.js .svc.in h3,.js .svc.in p{opacity:1}
+
+/* Poster dibuka seperti tirai, foto dulu baru teks */
+.js .promo .poster{clip-path:inset(0 0 100% 0 round 12px);transition:clip-path 1s cubic-bezier(.65,0,.2,1);transition-delay:calc(var(--i,0)*120ms)}
+.js .promo.in .poster{clip-path:inset(0 0 0 0 round 12px)}
+.js .promo .pbody{opacity:0;transition:opacity .6s;transition-delay:calc(.55s + var(--i,0)*120ms)}
+.js .promo.in .pbody{opacity:1}
+
+/* Foto fasilitas menyingkap dari kiri ke kanan */
+.js .gallery .shot{clip-path:inset(0 100% 0 0 round 12px);transition:clip-path 1.1s cubic-bezier(.65,0,.2,1);transition-delay:calc(var(--i,0)*140ms)}
+.js .gallery .shot.in{clip-path:inset(0 0 0 0 round 12px)}
+
+/* Info pasien: garis teal ditarik */
+.info{border-top:0;position:relative}
+.info::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--teal)}
+.js .info::before{transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .info.in::before{transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .ecg{display:none}
+  .journey::after{transform:none;animation:none}
+  .journey li{opacity:1;animation:none}
+  .journey li::before{animation:none;background:var(--teal);color:#fff}
+}
+
+/* Hero pertama berlatar foto kamar operasi */
+.slide{position:relative}
+.slide.photo{--text:#f1f5f9;--muted:#c5d2e0;--mint:#2dd4bf;--bg:#0a1220;--line:rgba(255,255,255,.22);color:var(--text)}
+.slide.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,14,26,.93) 0%,rgba(7,14,26,.8) 45%,rgba(7,14,26,.55) 100%),var(--bg-img) center 40%/cover}
+.slide.photo .wrap{position:relative}
+.slide.photo .btn.line{color:#2dd4bf;border-color:#2dd4bf}
+.ecg{bottom:28px;height:70px;z-index:2}.dots{z-index:3}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<header id="hdr">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="#" aria-label="RS Bhakti Digital, beranda"><img class="lg-dark" src="images/logo-gelap.png" alt="RS Bhakti Digital"><img class="lg-light" src="images/logo-terang.png" alt="RS Bhakti Digital"></a>
+      <form class="search" onsubmit="return false">
+        <input type="search" placeholder="Cari dokter, poli, atau layanan" aria-label="Cari">
+        <button>Cari</button>
+      </form>
+      <a class="emergency" href="tel:119">Gawat Darurat</a><!-- TODO: ganti dengan nomor IGD asli -->
+    </div>
+    <div class="menu">
+      <nav>
+        <a class="on" href="#">Beranda</a>
+        <a href="#tentang">Alur Berobat</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#promo">Promo</a>
+        <a href="#info">Info Pasien</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <button class="theme" id="theme" type="button">Mode Terang</button>
+      <a class="btn" href="https://rs-bhakti-digital-wtnf.vercel.app/">Login / Daftar</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="tentang">
+    <svg class="ecg" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1000" d="M0 80H330L350 80L368 62L386 80H470L492 90L520 6L552 150L580 62L600 80H760L784 64L808 80H1200"/></svg>
+    <div class="slides" id="slides">
+      <div class="slide photo" style="--bg-img:url(images/hero-utama.jpg)"><div class="wrap">
+        <div>
+          <h1>Platform Digital Terpadu untuk Pelayanan <em>Rumah Sakit Modern</em></h1>
+          <p>Dari pintu masuk sampai apotek, setiap langkah berobat punya tempat dan petugasnya. Kamu tahu harus ke mana setelah ini.</p>
+          <a class="btn" href="https://rs-bhakti-digital-wtnf.vercel.app/">Daftar sebagai pasien</a>
+        </div>
+        <ol class="journey" aria-label="Alur berobat">
+          <li style="--i:0">Masuk RS<span>Ambil arahan di lobi</span></li>
+          <li style="--i:1">Administrasi<span>Serahkan identitas dan kartu jaminan</span></li>
+          <li style="--i:2">Cek kesehatan<span>Tekanan darah, suhu, berat badan</span></li>
+          <li style="--i:3">Antrean<span>Tunggu nomormu dipanggil</span></li>
+          <li style="--i:4">Periksa<span>Dokter memeriksa dan menjelaskan hasilnya</span></li>
+          <li style="--i:5">Apotek dan dokter<span>Ambil obat, tanya jadwal kontrol</span></li>
+        </ol>
+      </div></div>
+      <div class="slide"><div class="wrap">
+        <div>
+          <h1>Ambil antrean dari rumah, datang saat <em>giliranmu dekat</em></h1>
+          <p>Daftar online lebih dulu, lalu pantau nomor yang sedang dipanggil dari ponselmu.</p>
+          <a class="btn" href="https://rs-bhakti-digital-wtnf.vercel.app/">Ambil antrean</a>
+        </div>
+        <figure class="shot" style="--img:url(images/hero-antrean.jpg)" aria-label="Pasien berkonsultasi dengan dokter">
+          <div class="board" aria-label="Contoh tampilan antrean">
+            <div class="row"><span>Sedang dipanggil</span><b>A-017</b></div>
+            <div class="row"><span>Nomor kamu</span><b>A-023</b></div>
+          </div>
+        </figure>
+      </div></div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <div class="quick">
+    <a class="q" href="https://rs-bhakti-digital-wtnf.vercel.app/"><h3>Konsultasi Rawat Jalan</h3><p>Buat janji dengan dokter pilihanmu</p></a>
+    <a class="q" href="https://rs-bhakti-digital-wtnf.vercel.app/"><h3>Ambil Antrean Online</h3><p>Dapatkan nomor sebelum berangkat</p></a>
+    <a class="q" href="https://rs-bhakti-digital-wtnf.vercel.app/"><h3>Rekam Medis dan Hasil Lab</h3><p>Lihat riwayat kunjunganmu setelah login</p></a>
+  </div>
+
+  <section class="blk" id="layanan"><div class="wrap">
+    <div class="head"><div><h2>Layanan di RS Bhakti Digital</h2><p>Pilih poli sesuai keluhanmu, lalu buat janji langsung.</p></div><a class="more" href="#">Semua layanan</a></div>
+    <div class="services"><!-- TODO: sesuaikan dengan layanan asli rumah sakit -->
+      <div class="svc"><h3>Jantung dan pembuluh darah</h3><p>Konsultasi, pemeriksaan, dan pengobatan penyakit jantung.</p></div>
+      <div class="svc"><h3>Saraf</h3><p>Pemeriksaan gangguan saraf, termasuk stroke dan epilepsi.</p></div>
+      <div class="svc"><h3>Onkologi</h3><p>Terapi dan pendampingan pasien kanker.</p></div>
+      <div class="svc"><h3>Ortopedi</h3><p>Penanganan tulang, sendi, dan cedera olahraga.</p></div>
+      <div class="svc"><h3>Penyakit dalam</h3><p>Keluhan organ dalam dan penyakit kronis seperti diabetes.</p></div>
+      <div class="svc"><h3>Pencernaan</h3><p>Pemeriksaan lambung dan usus, termasuk endoskopi.</p></div>
+      <div class="svc"><h3>Urologi</h3><p>Gangguan saluran kemih dan organ reproduksi pria.</p></div>
+      <div class="svc"><h3>Medical check up</h3><p>Pemeriksaan menyeluruh untuk mengetahui kondisimu sejak dini.</p></div>
+    </div>
+  </div></section>
+
+  <section class="blk" id="promo"><div class="wrap">
+    <div class="head"><div><h2>Promo dan Informasi</h2><p>Paket pemeriksaan dan program terbaru.</p></div><a class="more" href="#">Semua promo</a></div>
+    <div class="promos"><!-- TODO: ganti judul, lalu taruh foto di images/promo-1.jpg dst. -->
+      <a class="promo" href="#" style="--img:url(images/promo-1.jpg);--c:#0d9488"><div class="poster"><b>Periksa diabetes untuk pencegahan</b></div><div class="pbody"><span class="tag">Semua poli</span><h3>Paket pemeriksaan gula darah dan konsultasi</h3></div></a>
+      <a class="promo" href="#" style="--img:url(images/promo-2.jpg);--c:#0e4c5a"><div class="poster"><b>Skrining risiko stroke</b></div><div class="pbody"><span class="tag">Poli Saraf</span><h3>Kenali risiko stroke sebelum gejala muncul</h3></div></a>
+      <a class="promo" href="#" style="--img:url(images/promo-3.jpg);--c:#115e59"><div class="poster"><b>Medical check up executive</b></div><div class="pbody"><span class="tag">Medical check up</span><h3>Pemeriksaan menyeluruh untuk karyawan dan keluarga</h3></div></a>
+      <a class="promo" href="#" style="--img:url(images/promo-4.jpg);--c:#164e63"><div class="poster"><b>Deteksi dini kanker</b></div><div class="pbody"><span class="tag">Onkologi</span><h3>Skrining terpadu bersama dokter spesialis</h3></div></a>
+    </div>
+  </div></section>
+
+  <section class="blk"><div class="wrap">
+    <div class="head"><div><h2>Fasilitas</h2><p>Tempat yang akan kamu lewati saat berobat.</p></div></div>
+    <div class="gallery"><!-- TODO: taruh foto di images/fasilitas-1.jpg dst. -->
+      <figure class="shot" style="--img:url(images/fasilitas-1.jpg)"><figcaption>Lobi dan pendaftaran</figcaption></figure>
+      <figure class="shot" style="--img:url(images/fasilitas-2.jpg)"><figcaption>Ruang periksa</figcaption></figure>
+      <figure class="shot" style="--img:url(images/fasilitas-3.jpg)"><figcaption>Apotek</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="blk" id="info"><div class="wrap">
+    <div class="head"><div><h2>Sebelum kamu datang</h2></div></div>
+    <div class="info">
+      <div><h3>Bawa dokumen</h3><p>Kartu identitas dan kartu jaminan atau asuransi, jika ada.</p></div>
+      <div><h3>Datang lebih awal</h3><p>Waktu ekstra membantu proses administrasi dan cek kesehatan awal.</p></div>
+      <div><h3>Tanya soal puasa</h3><p>Beberapa pemeriksaan darah mengharuskan puasa. Konfirmasi saat mendaftar.</p></div>
+    </div>
+  </div></section>
+
+  <div class="wa"><div class="wrap">
+    <p><b>WhatsApp Customer Care</b> siap menjawab pertanyaanmu soal jadwal dan layanan.</p>
+    <a href="https://wa.me/620000000000">0800 0000 000</a><!-- TODO: nomor asli -->
+  </div></div>
+
+  <div class="sub" id="kontak"><div class="wrap">
+    <h2>Dapatkan kabar terbaru dari RS Bhakti Digital lewat email.</h2>
+    <div>
+      <form onsubmit="return false"><input type="email" placeholder="Alamat email" aria-label="Alamat email"><button>Subscribe</button></form>
+      <small>Kami tidak akan menyebarluaskan atau menjual datamu.</small>
+    </div>
+  </div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <a class="brand big" href="#" aria-label="RS Bhakti Digital"><img class="lg-dark" src="images/logo-gelap.png" alt="RS Bhakti Digital"><img class="lg-light" src="images/logo-terang.png" alt="RS Bhakti Digital"></a>
+      <div><h4>Rumah Sakit</h4><ul><li><a href="#tentang">Alur Berobat</a></li><li><a href="#layanan">Layanan</a></li><li><a href="#">Karir</a></li></ul></div>
+      <div><h4>Pasien</h4><ul><li><a href="https://rs-bhakti-digital-wtnf.vercel.app/">Buat Janji Temu</a></li><li><a href="#">Cari Dokter</a></li><li><a href="#">Cari Lokasi</a></li></ul></div>
+      <div><h4>Hubungi Kami</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li><li><a href="#">YouTube</a></li><li><a href="#">Email</a></li></ul></div>
+    </div>
+    <div class="copy"><span>Copyright © 2026 RS Bhakti Digital</span><a href="#">Kebijakan Privasi</a></div>
+  </div>
+</footer>
+
+<a class="float" href="https://rs-bhakti-digital-wtnf.vercel.app/">Cari Dokter dan Buat Janji</a>
+
+<script>
+const root = document.documentElement, tbtn = document.getElementById('theme');
+tbtn.addEventListener('click', () => {
+  const light = root.dataset.theme !== 'light';
+  root.dataset.theme = light ? 'light' : 'dark';
+  tbtn.textContent = light ? 'Mode Gelap' : 'Mode Terang';
+});
+
+const slides = document.getElementById('slides'), dots = document.getElementById('dots');
+const total = slides.children.length; let i = 0, timer;
+for (let n = 0; n < total; n++) {
+  const b = document.createElement('button');
+  b.setAttribute('aria-label', 'Slide ' + (n + 1));
+  b.onclick = () => { go(n); restart(); };
+  dots.appendChild(b);
+}
+function go(n){ i = n; slides.style.transform = 'translateX(-' + (i * 100) + '%)';
+  [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i)); }
+function restart(){ clearInterval(timer);
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) timer = setInterval(() => go((i + 1) % total), 7000); }
+go(0); restart();
+
+// Gerak
+const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const hdr = document.getElementById('hdr'), bar = document.getElementById('bar');
+function onScroll(){
+  const y = scrollY, m = document.documentElement.scrollHeight - innerHeight;
+  hdr.classList.toggle('compact', y > 40);
+  bar.style.transform = 'scaleX(' + (m > 0 ? y / m : 0) + ')';
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+if (!reduce) {
+  function split(el){
+    const label = el.textContent.trim().replace(/\s+/g, ' '); let n = 0;
+    (function walk(node){
+      [...node.childNodes].forEach(c => {
+        if (c.nodeType === 3) {
+          const f = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(t => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { f.append(' '); return; }
+            const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+            const i = document.createElement('span'); i.style.setProperty('--i', n++); i.textContent = t;
+            w.append(i); f.append(w);
+          });
+          c.replaceWith(f);
+        } else if (c.nodeType === 1) walk(c);
+      });
+    })(el);
+    el.setAttribute('aria-label', label);
+  }
+  const h1 = document.querySelector('.slide h1');
+  split(h1);
+  requestAnimationFrame(() => requestAnimationFrame(() => h1.classList.add('in')));
+  document.querySelectorAll('.head h2').forEach(split);
+  document.querySelectorAll('.services,.promos,.gallery').forEach(g => [...g.children].forEach((c, k) => c.style.setProperty('--i', k)));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold:.2, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.head h2,.svc,.promo,.gallery .shot,.info').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
